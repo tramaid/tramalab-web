@@ -10,6 +10,7 @@ Página estática, sin librerías: HTML, CSS y JavaScript escritos a mano.
 - `css/styles.css`: el diseño.
 - `js/`: `main.js` maneja los botones, los afiches y los reels; `movimiento.js`, todo lo que se mueve.
 - `assets/`: las ilustraciones, las piezas y los reels.
+- `brief/`: el formulario para clientes nuevos. En esta muestra se puede recorrer, pero no envía nada.
 
 Se publica sola con GitHub Pages al subir cambios a `main`.
 
