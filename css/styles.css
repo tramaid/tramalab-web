@@ -10,7 +10,7 @@
   --tinta:#111;--rojo:#e03c27;--rojo-texto:#b52a18;--sobre-rojo:#000;
   --gris:#5f5b52;--gris-osc:#aaa598;--linea:#a39f92;--linea-osc:#55534c;--linea-hoja:#b9b5a4;
   --gastado:#252522;--gastado-borde:#8a877a;--gastado-texto:#b9b6a7;--foco:var(--tinta);
-  --u:calc(min(100vw,1920px)/1500);
+  --u:calc(min(100vw,1560px)/1500);
   --ut:max(var(--u),calc(.35px + .635*var(--u))); /* para la letra: en ventanas más angostas que 1440, o con zoom, achica menos que los bloques */
   --margen:calc(60*var(--u));
   --sale:cubic-bezier(.16,1,.3,1);--golpe:cubic-bezier(.3,1.5,.5,1);
@@ -36,7 +36,7 @@ p,li,dd,figcaption span{text-wrap:pretty}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .saltar{position:absolute;left:16px;top:-120px;background:var(--tinta);color:var(--papel);padding:14px 18px;z-index:60}
 .saltar:focus{top:12px}
-.caja{width:100%;max-width:1920px;margin-inline:auto;padding-inline:var(--margen);position:relative}
+.caja{width:100%;max-width:1560px;margin-inline:auto;padding-inline:var(--margen);position:relative}
 
 .titulo{font-family:var(--titular);font-weight:700;letter-spacing:0}
 .rojo{color:var(--rojo)}
@@ -112,7 +112,7 @@ main a,main button{scroll-margin-block:110px 40px}.marca img{width:100%}
    c (renglón chico), g (palabra gigante) y p (pie). --te, --ce y --ge: cuánto se estira la letra a lo alto.
    --tl, --cl y --gl: largo del renglón en em, para el celular. Si cambia una frase, hay que volver a medir esos tres. */
 .diferencia{position:relative}
-.dif-fija{overflow-x:clip;background:var(--tinta);--k:calc(min(100vw,2600px)/1922)}
+.dif-fija{overflow-x:clip;background:var(--tinta);--k:calc(min(100vw,1530px)/1922)}
 .afiches{position:relative;display:grid;overflow:clip;width:calc(1922*var(--k));height:calc(736*var(--k));margin-inline:auto;touch-action:pan-y pinch-zoom}
 .af{--izq:var(--papel);--cen:.924;grid-area:1/1;position:relative;visibility:hidden;isolation:isolate;background:var(--base,var(--tinta));color:var(--izq)}
 .af.activo{visibility:visible}
@@ -148,7 +148,7 @@ main a,main button{scroll-margin-block:110px 40px}.marca img{width:100%}
 .abre{right:calc(100% + 7*var(--k));top:calc((var(--cen)*(var(--cs) - var(--qs,122)) + var(--qa,0))*var(--k));color:var(--qc,var(--rojo))}.cierra{left:calc(100% + var(--qx,-46)*var(--k));top:calc(var(--qy,0)*var(--k))}
 .af-pie{left:calc(var(--px)*var(--k));top:calc(638*var(--k));font-size:max(13px,calc(26*var(--k)));font-weight:500;line-height:1.34;color:var(--pc,var(--der))}
 /* En un monitor gigante las formas siguen hasta los bordes y los textos quedan en su ancho */
-@media(min-width:2601px){.afiches{width:auto}.af-escena,.af-todos,.af-vos{left:calc(50% - 961*var(--k));right:auto;width:calc(1922*var(--k))}}
+@media(min-width:1531px){.afiches{width:auto}.af-escena,.af-todos,.af-vos{left:calc(50% - 961*var(--k));right:auto;width:calc(1922*var(--k))}}
 .af-filo{position:absolute;z-index:2;inset:0;background:var(--rojo);visibility:hidden}
 
 /* --izq-f, --der-f y --dicho-f: los fondos de cada parte en el celular. --x0: desde dónde se recorta el dibujo */
@@ -190,7 +190,7 @@ main a,main button{scroll-margin-block:110px 40px}.marca img{width:100%}
 /* Trabajo */
 .trabajo{--fondo:var(--tinta)}.trabajo.corte{background:none}
 .trabajo .caja{padding-top:calc(26*var(--u));padding-bottom:calc(150*var(--u))}
-.trabajo::after{content:"";position:absolute;z-index:-1;right:0;top:calc(-52*var(--u));width:calc(50vw - min(50vw,960px) + 640*var(--u));height:calc(214*var(--u));background:var(--rojo);clip-path:polygon(100% 0,100% 56%,0 100%)}
+.trabajo::after{content:"";position:absolute;z-index:-1;right:0;top:calc(-52*var(--u));width:calc(50vw - min(50vw,780px) + 640*var(--u));height:calc(214*var(--u));background:var(--rojo);clip-path:polygon(100% 0,100% 56%,0 100%)}
 .trabajo-cabeza,.proceso-cabeza{display:grid;grid-template-columns:calc(1064*var(--u)) 1fr;align-items:end}
 .trabajo h2{margin:calc(14*var(--u)) 0 0 calc(-4*var(--u))}.trabajo .grito{font-size:calc(210*var(--u));margin-top:calc(44*var(--u))}
 .trabajo-cabeza p{font-size:max(15px,calc(20.6*var(--ut)));margin-bottom:calc(40*var(--u))}
@@ -347,7 +347,7 @@ main a,main button{scroll-margin-block:110px 40px}.marca img{width:100%}
 /* La única escena fijada, en computadora y si entra en la pantalla. El largo está acá y no en el script:
    así la página mide lo mismo desde el principio y los enlaces directos y las recargas no se corren. */
 @media(min-width:901px) and (max-aspect-ratio:22/10),(min-width:2601px) and (min-height:1120px){
-  .mov .diferencia{min-height:calc(816*min(100vw,2600px)/1922 + 95vh)}.mov .dif-fija{position:sticky;top:calc(50vh - 408*min(100vw,2600px)/1922)}
+  .mov .diferencia{min-height:calc(816*min(100vw,1530px)/1922 + 95vh)}.mov .dif-fija{position:sticky;top:calc(50vh - 408*min(100vw,1530px)/1922)}
 }
 
 /* Tablet y celular: se recompone */
