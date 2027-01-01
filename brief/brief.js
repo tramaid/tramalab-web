@@ -8,7 +8,7 @@ const MAXIMO = 600;
 
 const PASOS = [
   {
-    nombre: "Tu negocio", titulo: ["Contanos de", "tu negocio."], quien: "panaderia",
+    nombre: "Tu negocio", titulo: ["Contanos de", "tu negocio."], quien: "ropa",
     bajada: "Primero tus datos y después 12 preguntas. Con frases cortas alcanza.",
     preguntas: [
       { id: "negocio", tipo: "corto", texto: "¿Cómo se llama tu negocio?", pista: "Si trabajás con tu nombre, poné ese.", obligatoria: "Escribí el nombre de tu negocio.", llenar: "organization" },
@@ -22,7 +22,7 @@ const PASOS = [
     ],
   },
   {
-    nombre: "Tus clientes", titulo: ["Ahora,", "tus clientes."], quien: "veterinaria",
+    nombre: "Tus clientes", titulo: ["Ahora,", "tus clientes."], quien: "barberia",
     bajada: "De acá salen las mejores ideas. Si te acordás de frases que te dijeron, escribilas tal cual.",
     preguntas: [
       { id: "quien", texto: "¿Quién te compra hoy? ¿A quién más querés llegar?", pista: "Pensá en una persona concreta: qué edad tiene, a qué se dedica, qué necesita.", obligatoria: "Contanos quién te compra." },
@@ -31,7 +31,7 @@ const PASOS = [
     ],
   },
   {
-    nombre: "Lo que buscás", titulo: ["Qué querés", "que pase."], quien: "ferreteria",
+    nombre: "Lo que buscás", titulo: ["Qué querés", "que pase."], quien: "arquitectura",
     bajada: "Así sabemos para qué publicamos.",
     preguntas: [
       { id: "objetivo", texto: "Cuando alguien ve tus redes, ¿qué querés que haga?", pista: "Elegí una o dos, las más importantes.", opciones: ["Que me escriba", "Que venga al local", "Que compre online", "Que saque un turno", "Que pida un presupuesto", "Que me conozca"], otro: "¿Algo más?", obligatoria: "Marcá al menos una o escribí otra." },
@@ -39,7 +39,7 @@ const PASOS = [
     ],
   },
   {
-    nombre: "Tu estilo", titulo: ["Tu manera", "de hablar."], quien: "psicologia",
+    nombre: "Tu estilo", titulo: ["Tu manera", "de hablar."], quien: "odontologia",
     bajada: "Queremos que suene a vos.",
     preguntas: [
       { id: "habla", texto: "¿Cómo le hablás a un cliente?", pista: "Escribí dos o tres frases que digas siempre, como te salen.", obligatoria: "Escribí al menos una frase tuya." },
@@ -49,7 +49,7 @@ const PASOS = [
   },
 ];
 const REPASO = PASOS.length;
-const PARA_REVISAR = { titulo: ["Revisalo", "y envialo."], bajada: "Si algo no quedó bien, lo cambiás y volvés.", quien: "contaduria" };
+const PARA_REVISAR = { titulo: ["Revisalo", "y envialo."], bajada: "Si algo no quedó bien, lo cambiás y volvés.", quien: "cosmetologia" };
 
 const $ = (s) => document.querySelector(s);
 const formulario = $("#brief");
@@ -129,7 +129,10 @@ function mostrar(i, conFoco) {
   document.body.dataset.paso = repaso ? "revisar" : i + 1;
   titular(cartel.titulo);
   $("#bajada").textContent = cartel.bajada;
-  $("#figura").src = afiche(cartel.quien);
+  const figura = $("#figura");
+  figura.onload = () => { figura.style.visibility = ""; };
+  figura.src = afiche(cartel.quien);
+  if (!figura.complete) figura.style.visibility = "hidden"; // con conexión lenta, que no quede el personaje del paso anterior
   if (!repaso) new Image().src = afiche((PASOS[i + 1] ?? PARA_REVISAR).quien); // la del paso que sigue, para que ya esté
   $("#paso").textContent = repaso ? "Ya está completo" : `Paso ${i + 1} de ${REPASO}`;
   document.title = `${repaso ? "Revisalo y envialo" : PASOS[i].nombre} | Brief de TRAMALab`;
